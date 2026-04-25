@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elderly Virtual Assistant (MVP)</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        margin: 24px;
+        max-width: 720px;
+        font-size: 18px;
+      }
+      .row {
+        margin: 16px 0;
+      }
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      button {
+        padding: 14px 20px;
+        font-size: 1rem;
+        min-height: 48px;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      button.record-btn.recording {
+        background: #c62828;
+        color: #fff;
+        border-color: #b71c1c;
+      }
+      textarea {
+        width: 100%;
+        min-height: 88px;
+        padding: 12px;
+        font-size: 16px;
+        line-height: 1.4;
+      }
+      audio {
+        width: 100%;
+        margin-top: 10px;
+      }
+      .status {
+        color: #333;
+        line-height: 1.5;
+      }
+      .hint {
+        font-size: 0.9rem;
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Elderly Virtual Assistant</h1>
+    <p class="status" id="status">
+      Tap <strong>Record</strong>, speak, then tap <strong>Send</strong>. Your reply will appear and play automatically.
+    </p>
+    <p class="hint" id="micHint"></p>
+
+    <div class="row buttons">
+      <label for="languageSelect"><strong>Language</strong></label>
+      <select id="languageSelect">
+        <option value="auto">Auto detect</option>
+        <option value="en">English</option>
+        <option value="es">Spanish (Español)</option>
+        <option value="fr">French (Français)</option>
+        <option value="de">German (Deutsch)</option>
+        <option value="hi">Hindi (हिन्दी)</option>
+        <option value="ta">Tamil (தமிழ்)</option>
+      </select>
+      <label for="handsFreeToggle" style="display:flex;align-items:center;gap:8px;">
+        <input id="handsFreeToggle" type="checkbox" />
+        <strong>Hands‑free</strong>
+      </label>
+      <button id="recordBtn" type="button" class="record-btn">Record</button>
+      <button id="sendBtn" type="button">Send</button>
+    </div>
+
+    <div class="row">
+      <label for="transcript"><strong>What we heard (transcript)</strong></label>
+      <textarea id="transcript" readonly></textarea>
+    </div>
+
+    <div class="row">
+      <label for="replyText"><strong>Reply</strong></label>
+      <textarea id="replyText" readonly></textarea>
+    </div>
+
+    <div class="row">
+      <label><strong>Spoken reply</strong></label>
+      <audio id="audioPlayer" controls></audio>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+.env
+
+# virtualenvs
+.venv/
+.venv*/
+venv/
+env/
+
+# caches / model downloads
+.cache/
+**/.cache/
+
+# generated audio output
+backend/generated/
+
+# python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
